@@ -1,0 +1,2793 @@
+
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SHUTTER SPACE — Complete Website Strategy & Content Blueprint</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --white: #ffffff;
+            --off-white: #fafafa;
+            --light-gray: #f2f2f7;
+            --mid-gray: #e5e5ea;
+            --text-secondary: #86868b;
+            --text-tertiary: #aeaeb2;
+            --dark-gray: #1d1d1f;
+            --black: #000000;
+            --glass-bg: rgba(255, 255, 255, 0.45);
+            --glass-border: rgba(255, 255, 255, 0.6);
+            --glass-shadow: rgba(0, 0, 0, 0.04);
+            --glass-bg-dark: rgba(255, 255, 255, 0.08);
+            --glass-border-dark: rgba(255, 255, 255, 0.15);
+            --accent: #0071e3;
+            --accent-hover: #0077ED;
+            --radius-sm: 12px;
+            --radius-md: 20px;
+            --radius-lg: 28px;
+            --radius-xl: 36px;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: var(--white);
+            color: var(--dark-gray);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* ===== NAVIGATION ===== */
+        .nav {
+            position: fixed;
+            top: 16px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 1000;
+            width: calc(100% - 32px);
+            max-width: 1200px;
+        }
+
+        .nav-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 28px;
+            background: rgba(255, 255, 255, 0.55);
+            backdrop-filter: blur(40px) saturate(180%);
+            -webkit-backdrop-filter: blur(40px) saturate(180%);
+            border: 1px solid rgba(255, 255, 255, 0.7);
+            border-radius: 980px;
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.06), 0 0 0 0.5px rgba(0,0,0,0.04);
+        }
+
+        .nav-logo {
+            font-family: 'Inter', sans-serif;
+            font-weight: 700;
+            font-size: 15px;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--dark-gray);
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 8px;
+            list-style: none;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark-gray);
+            font-size: 13px;
+            font-weight: 500;
+            padding: 8px 16px;
+            border-radius: 980px;
+            transition: all 0.25s ease;
+            letter-spacing: 0.01em;
+        }
+
+        .nav-links a:hover {
+            background: rgba(0, 0, 0, 0.05);
+        }
+
+        .nav-links a.nav-cta {
+            background: var(--dark-gray);
+            color: var(--white);
+            padding: 8px 20px;
+        }
+
+        .nav-links a.nav-cta:hover {
+            background: var(--black);
+        }
+
+        .nav-hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            padding: 8px;
+            background: none;
+            border: none;
+        }
+
+        .nav-hamburger span {
+            width: 20px;
+            height: 1.5px;
+            background: var(--dark-gray);
+            border-radius: 2px;
+            transition: all 0.3s ease;
+        }
+
+        .mobile-menu {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(60px) saturate(200%);
+            -webkit-backdrop-filter: blur(60px) saturate(200%);
+            z-index: 999;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        .mobile-menu.active {
+            display: flex;
+        }
+
+        .mobile-menu a {
+            font-size: 22px;
+            font-weight: 600;
+            color: var(--dark-gray);
+            text-decoration: none;
+            padding: 12px 32px;
+            border-radius: var(--radius-md);
+            transition: background 0.2s;
+        }
+
+        .mobile-menu a:hover {
+            background: rgba(0,0,0,0.05);
+        }
+
+        .mobile-menu-close {
+            position: absolute;
+            top: 28px;
+            right: 28px;
+            background: none;
+            border: none;
+            font-size: 28px;
+            cursor: pointer;
+            color: var(--dark-gray);
+            width: 44px;
+            height: 44px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            transition: background 0.2s;
+        }
+
+        .mobile-menu-close:hover {
+            background: rgba(0,0,0,0.05);
+        }
+
+        /* ===== PROGRESS BAR ===== */
+        .progress-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 2px;
+            background: var(--dark-gray);
+            z-index: 1001;
+            transition: width 0.1s linear;
+            width: 0%;
+        }
+
+        /* ===== SECTIONS ===== */
+        .section {
+            padding: 120px 24px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-full {
+            padding: 120px 24px;
+            max-width: 100%;
+        }
+
+        .section-tight {
+            max-width: 860px;
+        }
+
+        /* ===== HERO ===== */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 160px 24px 120px;
+            position: relative;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 18px 6px 8px;
+            background: rgba(0, 0, 0, 0.04);
+            border-radius: 980px;
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: var(--text-secondary);
+            margin-bottom: 32px;
+            border: 1px solid rgba(0,0,0,0.06);
+        }
+
+        .hero-badge-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--dark-gray);
+            display: inline-block;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(42px, 7vw, 86px);
+            font-weight: 700;
+            line-height: 1.05;
+            letter-spacing: -0.03em;
+            color: var(--black);
+            max-width: 900px;
+            margin-bottom: 28px;
+        }
+
+        .hero p {
+            font-size: clamp(16px, 2vw, 20px);
+            color: var(--text-secondary);
+            max-width: 640px;
+            line-height: 1.65;
+            font-weight: 400;
+            margin-bottom: 48px;
+        }
+
+        .hero-ctas {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        /* ===== BUTTONS ===== */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 14px 32px;
+            border-radius: 980px;
+            font-size: 15px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
+            letter-spacing: 0.01em;
+        }
+
+        .btn-primary {
+            background: var(--dark-gray);
+            color: var(--white);
+        }
+
+        .btn-primary:hover {
+            background: var(--black);
+            transform: scale(1.02);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--dark-gray);
+            border: 1.5px solid rgba(0, 0, 0, 0.15);
+        }
+
+        .btn-secondary:hover {
+            border-color: rgba(0, 0, 0, 0.35);
+            background: rgba(0, 0, 0, 0.03);
+        }
+
+        .btn-ghost {
+            background: transparent;
+            color: var(--dark-gray);
+            padding: 14px 8px;
+            font-weight: 600;
+        }
+
+        .btn-ghost:hover {
+            color: var(--black);
+        }
+
+        .btn-glass {
+            background: rgba(255, 255, 255, 0.5);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            color: var(--dark-gray);
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
+        }
+
+        .btn-glass:hover {
+            background: rgba(255, 255, 255, 0.7);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+        }
+
+        .btn-arrow::after {
+            content: '→';
+            transition: transform 0.25s ease;
+        }
+
+        .btn-arrow:hover::after {
+            transform: translateX(4px);
+        }
+
+        /* ===== SECTION HEADERS ===== */
+        .section-label {
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--text-secondary);
+            margin-bottom: 16px;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(32px, 5vw, 52px);
+            font-weight: 700;
+            line-height: 1.12;
+            letter-spacing: -0.025em;
+            color: var(--black);
+            margin-bottom: 20px;
+        }
+
+        .section-subtitle {
+            font-size: clamp(16px, 1.8vw, 19px);
+            color: var(--text-secondary);
+            line-height: 1.7;
+            max-width: 680px;
+            font-weight: 400;
+        }
+
+        .section-header {
+            margin-bottom: 64px;
+        }
+
+        .section-header.center {
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* ===== GLASS CARDS ===== */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.5);
+            backdrop-filter: blur(30px) saturate(150%);
+            -webkit-backdrop-filter: blur(30px) saturate(150%);
+            border: 1px solid rgba(255, 255, 255, 0.65);
+            border-radius: var(--radius-lg);
+            padding: 40px;
+            box-shadow:
+                0 1px 3px rgba(0, 0, 0, 0.02),
+                0 8px 32px rgba(0, 0, 0, 0.04),
+                inset 0 1px 0 rgba(255, 255, 255, 0.8);
+            transition: all 0.4s ease;
+        }
+
+        .glass-card:hover {
+            box-shadow:
+                0 2px 6px rgba(0, 0, 0, 0.03),
+                0 12px 40px rgba(0, 0, 0, 0.06),
+                inset 0 1px 0 rgba(255, 255, 255, 0.9);
+            transform: translateY(-2px);
+        }
+
+        .glass-card-flat {
+            background: var(--light-gray);
+            border: 1px solid var(--mid-gray);
+            border-radius: var(--radius-lg);
+            padding: 40px;
+            transition: all 0.3s ease;
+        }
+
+        .glass-card-flat:hover {
+            background: rgba(242, 242, 247, 0.8);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.04);
+        }
+
+        /* ===== TOC / SIDEBAR NAV ===== */
+        .toc-section {
+            display: grid;
+            grid-template-columns: 260px 1fr;
+            gap: 80px;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 120px 24px;
+        }
+
+        .toc-sidebar {
+            position: sticky;
+            top: 100px;
+            height: fit-content;
+        }
+
+        .toc-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .toc-list a {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            color: var(--text-secondary);
+            font-size: 13px;
+            font-weight: 500;
+            padding: 10px 16px;
+            border-radius: var(--radius-sm);
+            transition: all 0.25s ease;
+        }
+
+        .toc-list a:hover,
+        .toc-list a.active {
+            color: var(--dark-gray);
+            background: rgba(0, 0, 0, 0.04);
+        }
+
+        .toc-list a.active {
+            font-weight: 600;
+        }
+
+        .toc-number {
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--text-tertiary);
+            min-width: 24px;
+        }
+
+        /* ===== AUDIENCE SECTION ===== */
+        .audience-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 24px;
+        }
+
+        .audience-card {
+            padding: 36px;
+        }
+
+        .audience-card-label {
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--text-tertiary);
+            margin-bottom: 20px;
+        }
+
+        .audience-card ul {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .audience-card li {
+            font-size: 15px;
+            line-height: 1.6;
+            color: var(--dark-gray);
+            padding-left: 20px;
+            position: relative;
+        }
+
+        .audience-card li::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 10px;
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--dark-gray);
+        }
+
+        /* ===== PROBLEM / UVP ===== */
+        .problem-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 24px;
+            margin-top: 40px;
+        }
+
+        .problem-card {
+            padding: 44px;
+        }
+
+        .problem-number {
+            font-size: 48px;
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            color: var(--mid-gray);
+            margin-bottom: 16px;
+            line-height: 1;
+        }
+
+        .problem-card h3 {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 12px;
+            color: var(--black);
+        }
+
+        .problem-card p {
+            font-size: 15px;
+            color: var(--text-secondary);
+            line-height: 1.7;
+        }
+
+        .uvp-block {
+            margin-top: 48px;
+            padding: 56px;
+            text-align: center;
+        }
+
+        .uvp-block blockquote {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(20px, 2.8vw, 28px);
+            font-style: italic;
+            line-height: 1.5;
+            color: var(--dark-gray);
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        /* ===== DIFFERENTIATORS TABLE ===== */
+        .diff-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 40px;
+        }
+
+        .diff-table thead th {
+            text-align: left;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--text-tertiary);
+            padding: 16px 24px;
+            border-bottom: 1px solid var(--mid-gray);
+        }
+
+        .diff-table tbody td {
+            padding: 20px 24px;
+            font-size: 15px;
+            line-height: 1.6;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.04);
+            vertical-align: top;
+        }
+
+        .diff-table tbody td:first-child {
+            font-weight: 600;
+            color: var(--black);
+            width: 280px;
+        }
+
+        .diff-table tbody td:last-child {
+            color: var(--text-secondary);
+        }
+
+        .diff-table tbody tr:hover {
+            background: rgba(0, 0, 0, 0.015);
+        }
+
+        /* ===== FUNNEL DIAGRAM ===== */
+        .funnel {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            margin: 48px 0;
+            flex-wrap: wrap;
+        }
+
+        .funnel-step {
+            padding: 16px 28px;
+            border-radius: 980px;
+            font-size: 14px;
+            font-weight: 600;
+            text-align: center;
+            letter-spacing: 0.02em;
+        }
+
+        .funnel-step:nth-child(1) {
+            background: rgba(0, 0, 0, 0.04);
+            color: var(--text-secondary);
+        }
+        .funnel-step:nth-child(3) {
+            background: rgba(0, 0, 0, 0.08);
+            color: var(--dark-gray);
+        }
+        .funnel-step:nth-child(5) {
+            background: rgba(0, 0, 0, 0.14);
+            color: var(--dark-gray);
+        }
+        .funnel-step:nth-child(7) {
+            background: var(--dark-gray);
+            color: var(--white);
+        }
+
+        .funnel-arrow {
+            font-size: 18px;
+            color: var(--text-tertiary);
+        }
+
+        /* ===== PAGE STRUCTURE ===== */
+        .page-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+            gap: 24px;
+        }
+
+        .page-card {
+            padding: 36px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .page-card-number {
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--text-tertiary);
+            margin-bottom: 12px;
+        }
+
+        .page-card h3 {
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: var(--black);
+        }
+
+        .page-card .purpose {
+            font-size: 14px;
+            color: var(--text-secondary);
+            line-height: 1.6;
+            margin-bottom: 16px;
+        }
+
+        .page-card .journey-role {
+            font-size: 12px;
+            font-weight: 600;
+            font-style: italic;
+            color: var(--text-tertiary);
+            margin-bottom: 20px;
+        }
+
+        .page-card ul {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .page-card li {
+            font-size: 13px;
+            color: var(--dark-gray);
+            padding-left: 16px;
+            position: relative;
+            line-height: 1.5;
+        }
+
+        .page-card li::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 8px;
+            width: 4px;
+            height: 4px;
+            border-radius: 50%;
+            background: var(--text-tertiary);
+        }
+
+        /* ===== COPY SECTIONS ===== */
+        .copy-hero {
+            text-align: center;
+            padding: 160px 24px 100px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .copy-hero h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(36px, 6vw, 64px);
+            font-weight: 700;
+            line-height: 1.1;
+            letter-spacing: -0.03em;
+            color: var(--black);
+            margin-bottom: 24px;
+        }
+
+        .copy-hero p {
+            font-size: clamp(16px, 1.8vw, 19px);
+            color: var(--text-secondary);
+            line-height: 1.7;
+            max-width: 640px;
+            margin: 0 auto 40px;
+        }
+
+        .copy-block {
+            max-width: 720px;
+            margin: 0 auto;
+            padding: 80px 24px;
+        }
+
+        .copy-block h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(28px, 4vw, 40px);
+            font-weight: 700;
+            line-height: 1.2;
+            letter-spacing: -0.02em;
+            color: var(--black);
+            margin-bottom: 24px;
+        }
+
+        .copy-block p {
+            font-size: 17px;
+            color: var(--text-secondary);
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+
+        .copy-block p strong {
+            color: var(--dark-gray);
+        }
+
+        /* ===== SERVICES GRID ===== */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 20px;
+        }
+
+        .service-card {
+            padding: 36px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .service-icon {
+            font-size: 32px;
+            margin-bottom: 20px;
+        }
+
+        .service-card h4 {
+            font-size: 19px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: var(--black);
+        }
+
+        .service-card p {
+            font-size: 14px;
+            color: var(--text-secondary);
+            line-height: 1.65;
+            flex: 1;
+            margin-bottom: 20px;
+        }
+
+        .service-card .btn-ghost {
+            align-self: flex-start;
+            padding: 8px 0;
+            font-size: 13px;
+        }
+
+        /* ===== WHY SECTION ===== */
+        .why-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+            gap: 20px;
+        }
+
+        .why-card {
+            padding: 36px;
+        }
+
+        .why-card .check {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: var(--dark-gray);
+            color: var(--white);
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+
+        .why-card h4 {
+            font-size: 17px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: var(--black);
+        }
+
+        .why-card p {
+            font-size: 14px;
+            color: var(--text-secondary);
+            line-height: 1.65;
+        }
+
+        /* ===== TESTIMONIALS ===== */
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 20px;
+        }
+
+        .testimonial-card {
+            padding: 40px;
+        }
+
+        .testimonial-card blockquote {
+            font-family: 'Playfair Display', serif;
+            font-size: 18px;
+            font-style: italic;
+            line-height: 1.6;
+            color: var(--dark-gray);
+            margin-bottom: 24px;
+        }
+
+        .testimonial-card cite {
+            font-style: normal;
+            font-size: 13px;
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+
+        /* ===== VISION SECTION ===== */
+        .vision-section {
+            text-align: center;
+            padding: 120px 24px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .vision-section h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(28px, 4vw, 42px);
+            font-weight: 700;
+            line-height: 1.2;
+            color: var(--black);
+            margin-bottom: 28px;
+        }
+
+        .vision-section p {
+            font-size: 17px;
+            color: var(--text-secondary);
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+
+        .vision-section em {
+            color: var(--dark-gray);
+            font-style: italic;
+        }
+
+        /* ===== DARK SECTION ===== */
+        .dark-section {
+            background: var(--dark-gray);
+            color: var(--white);
+            padding: 120px 24px;
+        }
+
+        .dark-section .section-label {
+            color: rgba(255, 255, 255, 0.45);
+        }
+
+        .dark-section .section-title {
+            color: var(--white);
+        }
+
+        .dark-section .section-subtitle {
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        .dark-section .glass-card {
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow:
+                0 1px 3px rgba(0, 0, 0, 0.1),
+                0 8px 32px rgba(0, 0, 0, 0.15),
+                inset 0 1px 0 rgba(255, 255, 255, 0.08);
+        }
+
+        .dark-section .glass-card:hover {
+            background: rgba(255, 255, 255, 0.08);
+            box-shadow:
+                0 2px 6px rgba(0, 0, 0, 0.12),
+                0 12px 40px rgba(0, 0, 0, 0.2),
+                inset 0 1px 0 rgba(255, 255, 255, 0.1);
+        }
+
+        .dark-section .glass-card-flat {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        /* ===== CTA BANNER ===== */
+        .cta-banner {
+            text-align: center;
+            padding: 100px 24px;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .cta-banner h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(28px, 4vw, 42px);
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+
+        .cta-banner p {
+            font-size: 17px;
+            line-height: 1.7;
+            margin-bottom: 40px;
+        }
+
+        .cta-banner .hero-ctas {
+            justify-content: center;
+        }
+
+        /* ===== TRUST TABLE ===== */
+        .trust-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .trust-table thead th {
+            text-align: left;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--text-tertiary);
+            padding: 16px 24px;
+            border-bottom: 1px solid var(--mid-gray);
+        }
+
+        .trust-table tbody td {
+            padding: 16px 24px;
+            font-size: 14px;
+            line-height: 1.5;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.04);
+        }
+
+        .trust-table tbody td:first-child {
+            font-weight: 600;
+            color: var(--dark-gray);
+        }
+
+        .trust-table tbody td:last-child {
+            color: var(--text-secondary);
+        }
+
+        /* ===== EQUIPMENT ===== */
+        .equip-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 16px;
+        }
+
+        .equip-card {
+            padding: 28px;
+            text-align: center;
+        }
+
+        .equip-card .equip-icon {
+            font-size: 36px;
+            margin-bottom: 16px;
+        }
+
+        .equip-card h4 {
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: var(--black);
+        }
+
+        .equip-card p {
+            font-size: 13px;
+            color: var(--text-secondary);
+            line-height: 1.55;
+        }
+
+        /* ===== GUARANTEE / FEATURES ===== */
+        .feature-list {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            margin: 32px 0;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+            font-size: 15px;
+            line-height: 1.6;
+        }
+
+        .feature-check {
+            flex-shrink: 0;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: var(--dark-gray);
+            color: var(--white);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            margin-top: 2px;
+        }
+
+        .dark-section .feature-check {
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        /* ===== FAQ ===== */
+        .faq-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            max-width: 720px;
+        }
+
+        .faq-item {
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .faq-question {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 20px 24px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--dark-gray);
+            background: var(--light-gray);
+            border: none;
+            width: 100%;
+            text-align: left;
+            border-radius: var(--radius-md);
+            transition: background 0.2s;
+        }
+
+        .faq-question:hover {
+            background: var(--mid-gray);
+        }
+
+        .faq-icon {
+            font-size: 20px;
+            color: var(--text-tertiary);
+            transition: transform 0.3s ease;
+            flex-shrink: 0;
+            margin-left: 16px;
+        }
+
+        .faq-item.open .faq-icon {
+            transform: rotate(45deg);
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease, padding 0.4s ease;
+        }
+
+        .faq-answer-inner {
+            padding: 0 24px 24px;
+            font-size: 15px;
+            color: var(--text-secondary);
+            line-height: 1.7;
+        }
+
+        .faq-item.open .faq-answer {
+            max-height: 300px;
+        }
+
+        /* ===== OFFER LIST ===== */
+        .offer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .offer-card {
+            padding: 36px;
+        }
+
+        .offer-card .offer-icon {
+            font-size: 28px;
+            margin-bottom: 16px;
+        }
+
+        .offer-card h4 {
+            font-size: 17px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .offer-card p {
+            font-size: 14px;
+            line-height: 1.65;
+        }
+
+        .dark-section .offer-card h4 {
+            color: var(--white);
+        }
+
+        .dark-section .offer-card p {
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        /* ===== VALUES ===== */
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .value-card {
+            padding: 36px;
+        }
+
+        .value-card h4 {
+            font-size: 17px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: var(--black);
+        }
+
+        .value-card p {
+            font-size: 14px;
+            color: var(--text-secondary);
+            line-height: 1.65;
+        }
+
+        /* ===== AIDA ===== */
+        .aida-step {
+            padding: 80px 24px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .aida-label {
+            display: inline-flex;
+            padding: 6px 16px;
+            border-radius: 980px;
+            background: var(--light-gray);
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--text-secondary);
+            margin-bottom: 24px;
+        }
+
+        .dark-section .aida-label {
+            background: rgba(255, 255, 255, 0.08);
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        .aida-step h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(24px, 3.5vw, 36px);
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+
+        .aida-step p {
+            font-size: 16px;
+            line-height: 1.75;
+            margin-bottom: 16px;
+        }
+
+        .dark-section .aida-step h3 {
+            color: var(--white);
+        }
+
+        .dark-section .aida-step p {
+            color: rgba(255, 255, 255, 0.65);
+        }
+
+        .dark-section .aida-step p strong {
+            color: var(--white);
+        }
+
+        /* ===== CONVERSION TIPS ===== */
+        .tips-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 24px;
+        }
+
+        .tip-card {
+            padding: 36px;
+        }
+
+        .tip-card h4 {
+            font-size: 17px;
+            font-weight: 700;
+            margin-bottom: 16px;
+            color: var(--black);
+        }
+
+        .tip-card ul {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .tip-card li {
+            font-size: 14px;
+            line-height: 1.6;
+            color: var(--text-secondary);
+            padding-left: 24px;
+            position: relative;
+        }
+
+        .tip-card li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--dark-gray);
+            font-weight: 700;
+            font-size: 12px;
+        }
+
+        /* ===== DESIGN DIRECTION ===== */
+        .color-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: 16px;
+            margin: 32px 0;
+        }
+
+        .color-swatch {
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            border: 1px solid var(--mid-gray);
+        }
+
+        .color-swatch-preview {
+            height: 80px;
+        }
+
+        .color-swatch-info {
+            padding: 14px 16px;
+            background: var(--white);
+        }
+
+        .color-swatch-name {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--dark-gray);
+        }
+
+        .color-swatch-hex {
+            font-size: 12px;
+            color: var(--text-secondary);
+            font-family: 'SF Mono', 'Fira Code', monospace;
+        }
+
+        .color-swatch-role {
+            font-size: 11px;
+            color: var(--text-tertiary);
+            margin-top: 4px;
+        }
+
+        /* ===== TYPOGRAPHY PREVIEW ===== */
+        .type-preview {
+            display: flex;
+            flex-direction: column;
+            gap: 32px;
+            margin: 32px 0;
+        }
+
+        .type-row {
+            padding: 32px;
+        }
+
+        .type-label {
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--text-tertiary);
+            margin-bottom: 12px;
+        }
+
+        .type-sample-serif {
+            font-family: 'Playfair Display', serif;
+            font-size: 36px;
+            font-weight: 700;
+            line-height: 1.2;
+            color: var(--black);
+        }
+
+        .type-sample-sans {
+            font-family: 'Inter', sans-serif;
+            font-size: 16px;
+            line-height: 1.7;
+            color: var(--text-secondary);
+        }
+
+        .type-sample-italic {
+            font-family: 'Playfair Display', serif;
+            font-size: 20px;
+            font-style: italic;
+            line-height: 1.5;
+            color: var(--dark-gray);
+        }
+
+        /* ===== DIVIDER ===== */
+        .divider {
+            width: 100%;
+            height: 1px;
+            background: var(--mid-gray);
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .dark-section .divider {
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            padding: 60px 24px;
+            text-align: center;
+            border-top: 1px solid var(--mid-gray);
+        }
+
+        .footer p {
+            font-size: 13px;
+            color: var(--text-tertiary);
+        }
+
+        .footer-logo {
+            font-weight: 700;
+            font-size: 14px;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--dark-gray);
+            margin-bottom: 12px;
+        }
+
+        /* ===== SCROLL REVEAL ===== */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ===== PART DIVIDER ===== */
+        .part-divider {
+            padding: 80px 24px;
+            text-align: center;
+        }
+
+        .part-number {
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--text-tertiary);
+            margin-bottom: 12px;
+        }
+
+        .part-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(24px, 4vw, 36px);
+            font-weight: 700;
+            color: var(--black);
+            letter-spacing: -0.02em;
+        }
+
+        .dark-section .part-number {
+            color: rgba(255, 255, 255, 0.35);
+        }
+
+        .dark-section .part-title {
+            color: var(--white);
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 900px) {
+            .nav-links {
+                display: none;
+            }
+
+            .nav-hamburger {
+                display: flex;
+            }
+
+            .toc-section {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .toc-sidebar {
+                position: static;
+            }
+
+            .audience-grid,
+            .problem-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .page-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .services-grid,
+            .why-grid,
+            .testimonial-grid,
+            .equip-grid,
+            .offer-grid,
+            .values-grid,
+            .tips-grid,
+            .color-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .funnel {
+                flex-direction: column;
+            }
+
+            .funnel-arrow {
+                transform: rotate(90deg);
+            }
+
+            .section {
+                padding: 80px 20px;
+            }
+
+            .glass-card,
+            .glass-card-flat {
+                padding: 28px;
+            }
+
+            .diff-table,
+            .trust-table {
+                display: block;
+                overflow-x: auto;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .hero {
+                padding: 140px 20px 80px;
+            }
+
+            .hero-ctas {
+                flex-direction: column;
+                width: 100%;
+            }
+
+            .hero-ctas .btn {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .section {
+                padding: 64px 16px;
+            }
+
+            .glass-card,
+            .glass-card-flat {
+                padding: 24px;
+                border-radius: var(--radius-md);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Progress Bar -->
+    <div class="progress-bar" id="progressBar"></div>
+
+    <!-- Navigation -->
+    <nav class="nav">
+        <div class="nav-inner">
+            <a href="#top" class="nav-logo">Shutter Space</a>
+            <ul class="nav-links">
+                <li><a href="#strategy">Strategy</a></li>
+                <li><a href="#blueprint">Blueprint</a></li>
+                <li><a href="#homepage-copy">Copy</a></li>
+                <li><a href="#rental">Rental</a></li>
+                <li><a href="#sales-page">Sales</a></li>
+                <li><a href="#about-page">About</a></li>
+                <li><a href="#aida">AIDA</a></li>
+                <li><a href="#conversion">Conversion</a></li>
+                <li><a href="#design" class="nav-cta">Design</a></li>
+            </ul>
+            <button class="nav-hamburger" id="navHamburger" aria-label="Menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+        <button class="mobile-menu-close" id="mobileMenuClose">×</button>
+        <a href="#strategy" onclick="closeMobileMenu()">Strategy</a>
+        <a href="#blueprint" onclick="closeMobileMenu()">Blueprint</a>
+        <a href="#homepage-copy" onclick="closeMobileMenu()">Copy</a>
+        <a href="#rental" onclick="closeMobileMenu()">Rental</a>
+        <a href="#sales-page" onclick="closeMobileMenu()">Sales</a>
+        <a href="#about-page" onclick="closeMobileMenu()">About</a>
+        <a href="#aida" onclick="closeMobileMenu()">AIDA</a>
+        <a href="#conversion" onclick="closeMobileMenu()">Conversion</a>
+        <a href="#design" onclick="closeMobileMenu()">Design</a>
+    </div>
+
+    <!-- ===== HERO ===== -->
+    <header class="hero" id="top">
+        <div class="hero-badge">
+            <span class="hero-badge-dot"></span>
+            Complete Strategy Document
+        </div>
+        <h1>Shutter Space</h1>
+        <p>Complete Website Strategy & Content Blueprint — a comprehensive guide to building a world-class digital presence for Africa's integrated production ecosystem.</p>
+        <div class="hero-ctas">
+            <a href="#strategy" class="btn btn-primary btn-arrow">Explore Strategy</a>
+            <a href="#blueprint" class="btn btn-secondary">View Blueprint</a>
+        </div>
+    </header>
+
+    <!-- ===== PART 1: STRATEGY ===== -->
+    <div class="divider"></div>
+
+    <section id="strategy">
+        <div class="part-divider reveal">
+            <div class="part-number">Part 1</div>
+            <div class="part-title">Strategic Website Idea & Positioning</div>
+        </div>
+
+        <div class="section section-tight reveal">
+            <div class="section-header">
+                <div class="section-label">Business Type</div>
+                <h2 class="section-title">Full-Service Production Company & Camera Rental Ecosystem</h2>
+            </div>
+        </div>
+
+        <!-- Target Audience -->
+        <div class="section reveal">
+            <div class="section-header">
+                <div class="section-label">Target Audience</div>
+                <h2 class="section-title">Who We Serve</h2>
+            </div>
+            <div class="audience-grid">
+                <div class="glass-card audience-card">
+                    <div class="audience-card-label">Primary</div>
+                    <ul>
+                        <li>Corporate organizations, government agencies, NGOs, and development institutions across Nigeria seeking premium visual communication and storytelling</li>
+                        <li>Filmmakers, directors, and independent producers in Abuja and beyond needing reliable equipment and production support</li>
+                        <li>International streaming platforms and co-production companies seeking African production partners</li>
+                    </ul>
+                </div>
+                <div class="glass-card audience-card">
+                    <div class="audience-card-label">Secondary</div>
+                    <ul>
+                        <li>Advertising and marketing agencies needing a reliable execution partner</li>
+                        <li>High-profile individuals and executives building personal brands</li>
+                        <li>Event companies requiring professional coverage</li>
+                        <li>Emerging creatives needing equipment access to grow their craft</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Core Problem -->
+        <div class="section reveal">
+            <div class="section-header">
+                <div class="section-label">Core Problem</div>
+                <h2 class="section-title">Two Compounding Problems Plague Nigeria's Creative Industry</h2>
+            </div>
+            <div class="problem-grid">
+                <div class="glass-card problem-card">
+                    <div class="problem-number">01</div>
+                    <h3>Access</h3>
+                    <p>Professional-grade equipment is financially out of reach for most creatives and independent production teams.</p>
+                </div>
+                <div class="glass-card problem-card">
+                    <div class="problem-number">02</div>
+                    <h3>Reliability</h3>
+                    <p>The industry is riddled with poor service delivery, operational delays, and inconsistent production quality.</p>
+                </div>
+            </div>
+            <div class="uvp-block glass-card reveal">
+                <blockquote>"Shutter Space is Africa's integrated production ecosystem — where storytellers access world-class equipment, professional production, and strategic creative direction to produce content that commands attention, preserves history, and creates lasting impact."</blockquote>
+            </div>
+        </div>
+
+        <!-- Differentiators -->
+        <div class="section reveal">
+            <div class="section-header">
+                <div class="section-label">Differentiators</div>
+                <h2 class="section-title">What Sets Shutter Space Apart</h2>
+            </div>
+            <div class="glass-card" style="padding: 0; overflow: hidden;">
+                <table class="diff-table">
+                    <thead>
+                        <tr>
+                            <th>Differentiator</th>
+                            <th>What It Means for Clients</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Integrated Production Ecosystem</td>
+                            <td>Equipment rental + full production + post-production all in one place</td>
+                        </tr>
+                        <tr>
+                            <td>Client-Centered Service Culture</td>
+                            <td>Responsive, punctual, reliable — every single time</td>
+                        </tr>
+                        <tr>
+                            <td>Storytelling Intentionality</td>
+                            <td>Every project is purpose-driven, not routine</td>
+                        </tr>
+                        <tr>
+                            <td>Operational Structure</td>
+                            <td>Systems, processes, and logistics that eliminate production uncertainty</td>
+                        </tr>
+                        <tr>
+                            <td>Long-Term Vision</td>
+                            <td>A growing institution, not a side business</td>
+                        </tr>
+                        <tr>
+                            <td>Equipment Quality Assurance</td>
+                            <td>All gear tested, charged, and production-ready before every delivery</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Conversion Funnel -->
+        <div class="section reveal">
+            <div class="section-header center">
+                <div class="section-label">Conversion Strategy</div>
+                <h2 class="section-title">How the Website Guides Visitors Toward Action</h2>
+                <p class="section-subtitle">The website functions as a strategic conversion funnel — every page pushes visitors toward one of three core actions.</p>
+            </div>
+            <div class="funnel">
+                <div class="funnel-step">Awareness</div>
+                <span class="funnel-arrow">→</span>
+                <div class="funnel-step">Trust</div>
+                <span class="funnel-arrow">→</span>
+                <div class="funnel-step">Desire</div>
+                <span class="funnel-arrow">→</span>
+                <div class="funnel-step">Action</div>
+            </div>
+            <div style="display:flex; gap:16px; justify-content:center; flex-wrap:wrap; margin-top:32px;">
+                <div class="glass-card" style="padding:24px 32px; text-align:center;">
+                    <div style="font-size:13px;font-weight:700;color:var(--dark-gray);">Request a Production Quote</div>
+                </div>
+                <div class="glass-card" style="padding:24px 32px; text-align:center;">
+                    <div style="font-size:13px;font-weight:700;color:var(--dark-gray);">Book Equipment Rental</div>
+                </div>
+                <div class="glass-card" style="padding:24px 32px; text-align:center;">
+                    <div style="font-size:13px;font-weight:700;color:var(--dark-gray);">Schedule a Strategy Call</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== PART 2: BLUEPRINT ===== -->
+    <div class="divider"></div>
+
+    <section id="blueprint">
+        <div class="part-divider reveal">
+            <div class="part-number">Part 2</div>
+            <div class="part-title">Complete Website Blueprint</div>
+        </div>
+
+        <div class="section reveal">
+            <div class="section-header">
+                <div class="section-label">Page Structure</div>
+                <h2 class="section-title">Full Page Structure & Purpose Map</h2>
+                <p class="section-subtitle">Every page is designed with a specific role in the user journey — from first contact to conversion.</p>
+            </div>
+            <div class="page-grid">
+                <div class="glass-card page-card">
+                    <div class="page-card-number">Page 1</div>
+                    <h3>Homepage</h3>
+                    <div class="purpose">Create an immediate powerful first impression, communicate the core value proposition, establish credibility, and direct visitors to their relevant section.</div>
+                    <div class="journey-role">First contact — capture attention, spark trust, direct action</div>
+                    <ul>
+                        <li>Hero Section (Headline + Subheadline + Primary CTA)</li>
+                        <li>Problem-Solution Statement</li>
+                        <li>Services Overview with Links</li>
+                        <li>Why Shutter Space (Key Differentiators)</li>
+                        <li>Featured Projects / Case Studies</li>
+                        <li>Client Logos / Social Proof Bar</li>
+                        <li>Vision Statement</li>
+                        <li>Final CTA Banner</li>
+                    </ul>
+                </div>
+                <div class="glass-card page-card">
+                    <div class="page-card-number">Page 2</div>
+                    <h3>About Us</h3>
+                    <div class="purpose">Build deep trust, tell the brand story, humanize the company, and reinforce the credibility and vision that sets Shutter Space apart.</div>
+                    <div class="journey-role">Trust builder — visitors come here to verify credibility</div>
+                    <ul>
+                        <li>Founding Story</li>
+                        <li>Mission & Vision</li>
+                        <li>Founder Profile</li>
+                        <li>Team Section</li>
+                        <li>Company Milestones / Timeline</li>
+                        <li>Culture & Values</li>
+                        <li>CTA — Work With Us</li>
+                    </ul>
+                </div>
+                <div class="glass-card page-card">
+                    <div class="page-card-number">Page 3</div>
+                    <h3>Services Overview</h3>
+                    <div class="purpose">Show the full breadth of offerings and guide each visitor type to their specific service page.</div>
+                    <div class="journey-role">Navigation hub — helps clients find their path</div>
+                    <ul>
+                        <li>Services Introduction</li>
+                        <li>Service Category Cards</li>
+                        <li>Links to dedicated service pages</li>
+                        <li>"Not Sure?" CTA → Strategy Call</li>
+                    </ul>
+                </div>
+                <div class="glass-card page-card">
+                    <div class="page-card-number">Page 4</div>
+                    <h3>Individual Service Pages</h3>
+                    <div class="purpose">Convert interest into a booking decision for each specific service.</div>
+                    <div class="journey-role">Decision page — where visitors decide to hire</div>
+                    <ul>
+                        <li>Benefit-driven Headline</li>
+                        <li>Problem this service solves</li>
+                        <li>What's included</li>
+                        <li>Process Overview</li>
+                        <li>Past Work / Case Studies</li>
+                        <li>Testimonials & FAQ</li>
+                        <li>Strong CTA</li>
+                    </ul>
+                </div>
+                <div class="glass-card page-card">
+                    <div class="page-card-number">Page 5</div>
+                    <h3>Portfolio / Case Studies</h3>
+                    <div class="purpose">Demonstrate quality, range, and impact through real work.</div>
+                    <div class="journey-role">Proof page — shows, not tells</div>
+                    <ul>
+                        <li>Filterable Gallery by Category</li>
+                        <li>Featured Project Deep-Dives</li>
+                        <li>Client Names / Institutions</li>
+                        <li>Behind-the-scenes elements</li>
+                        <li>CTA — Start Your Project</li>
+                    </ul>
+                </div>
+                <div class="glass-card page-card">
+                    <div class="page-card-number">Page 6</div>
+                    <h3>Equipment Rental</h3>
+                    <div class="purpose">Convert creatives and production teams into rental clients.</div>
+                    <div class="journey-role">Transactional page — high intent visitors</div>
+                    <ul>
+                        <li>Equipment Inventory with Specs</li>
+                        <li>Rental Pricing Structure</li>
+                        <li>Booking Process</li>
+                        <li>Equipment Quality Guarantee</li>
+                        <li>Delivery & Pickup Information</li>
+                        <li>Testimonials & Booking CTA</li>
+                    </ul>
+                </div>
+                <div class="glass-card page-card">
+                    <div class="page-card-number">Page 7</div>
+                    <h3>Contact Page</h3>
+                    <div class="purpose">Remove all friction and make it effortless to reach Shutter Space.</div>
+                    <div class="journey-role">Conversion completion — final step</div>
+                    <ul>
+                        <li>Multiple contact options</li>
+                        <li>Simple contact form</li>
+                        <li>Location / Service Area</li>
+                        <li>Response Time Promise</li>
+                        <li>Social Media Links</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Trust & CTA Placement -->
+        <div class="section reveal">
+            <div class="section-header">
+                <div class="section-label">Placement Strategy</div>
+                <h2 class="section-title">Trust Elements & CTA Placement</h2>
+            </div>
+            <div class="audience-grid">
+                <div class="glass-card" style="padding:0; overflow:hidden;">
+                    <div style="padding:24px 24px 8px; font-size:11px; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; color:var(--text-tertiary);">Trust-Building Elements</div>
+                    <table class="trust-table">
+                        <thead>
+                            <tr>
+                                <th>Element</th>
+                                <th>Placement</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>Client logos</td><td>Homepage, About Page</td></tr>
+                            <tr><td>Testimonials</td><td>Homepage, Service Pages, Rental</td></tr>
+                            <tr><td>Case Studies</td><td>Homepage + Full Portfolio</td></tr>
+                            <tr><td>Team photos</td><td>About Page</td></tr>
+                            <tr><td>Founder Story</td><td>About Page</td></tr>
+                            <tr><td>Quality guarantee</td><td>Rental Page</td></tr>
+                            <tr><td>Awards / Recognition</td><td>About, Homepage</td></tr>
+                            <tr><td>Project statistics</td><td>Homepage, About Page</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="glass-card" style="padding:0; overflow:hidden;">
+                    <div style="padding:24px 24px 8px; font-size:11px; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; color:var(--text-tertiary);">CTA Placement</div>
+                    <table class="trust-table">
+                        <thead>
+                            <tr>
+                                <th>CTA</th>
+                                <th>Placement</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>"Start Your Project"</td><td>Homepage Hero, End of every page</td></tr>
+                            <tr><td>"Book Equipment"</td><td>Homepage, Rental, Navigation</td></tr>
+                            <tr><td>"Schedule a Strategy Call"</td><td>Services Overview, Contact</td></tr>
+                            <tr><td>"View Our Work"</td><td>Homepage, About Page</td></tr>
+                            <tr><td>"Get a Quote"</td><td>All Service Pages</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== PART 3: HOMEPAGE COPY ===== -->
+    <div class="divider"></div>
+
+    <section id="homepage-copy">
+        <div class="part-divider reveal">
+            <div class="part-number">Part 3</div>
+            <div class="part-title">High-Converting Homepage Copy</div>
+        </div>
+
+        <!-- Hero Copy -->
+        <div class="copy-hero reveal">
+            <div class="section-label">Hero Section</div>
+            <h2>Your Story Deserves to Be Told at the Highest Level.</h2>
+            <p>Shutter Space is Abuja's leading full-service production company — delivering world-class photography, film production, strategic storytelling, and professional equipment rental to brands, organizations, and storytellers who refuse to settle for average.</p>
+            <div class="hero-ctas">
+                <a href="#" class="btn btn-primary btn-arrow">Start Your Project</a>
+                <a href="#" class="btn btn-secondary">View Our Work</a>
+            </div>
+        </div>
+
+        <!-- Social Proof -->
+        <div class="section section-tight reveal" style="text-align:center; padding-top:0;">
+            <div class="section-label">Social Proof Bar</div>
+            <p style="font-size:14px; color:var(--text-secondary); margin-bottom:32px;">Trusted by government agencies, leading institutions, and top brands across Nigeria</p>
+            <div style="display:flex; gap:24px; justify-content:center; flex-wrap:wrap;">
+                <div class="glass-card" style="padding:20px 36px; font-size:13px; font-weight:600; color:var(--text-tertiary);">[Client Logo]</div>
+                <div class="glass-card" style="padding:20px 36px; font-size:13px; font-weight:600; color:var(--text-tertiary);">[Client Logo]</div>
+                <div class="glass-card" style="padding:20px 36px; font-size:13px; font-weight:600; color:var(--text-tertiary);">[Client Logo]</div>
+                <div class="glass-card" style="padding:20px 36px; font-size:13px; font-weight:600; color:var(--text-tertiary);">[Client Logo]</div>
+                <div class="glass-card" style="padding:20px 36px; font-size:13px; font-weight:600; color:var(--text-tertiary);">[Client Logo]</div>
+            </div>
+        </div>
+
+        <!-- Problem-Solution -->
+        <div class="copy-block reveal">
+            <div class="section-label">Problem-Solution</div>
+            <h3>The World Is Watching. Are You Telling Your Story Well?</h3>
+            <p>In today's world, how your brand, organization, or story is visually presented determines how it is perceived, remembered, and trusted.</p>
+            <p>Yet across Nigeria's creative industry, two critical problems continue to hold great stories back:</p>
+            <p><strong>The first is access.</strong> Professional-grade production equipment is expensive. Many talented creatives and organizations cannot afford the tools they need to produce content that truly reflects their potential.</p>
+            <p><strong>The second is reliability.</strong> Poor service delivery, production delays, and inconsistent quality have made it difficult for clients to trust that their vision will be executed with the precision it deserves.</p>
+            <p><strong>Shutter Space was built to solve both.</strong></p>
+            <p>We provide creatives, brands, organizations, and institutions with access to world-class production resources, a professional team, and a service culture built on reliability, excellence, and intentional storytelling — so that every project we touch becomes a powerful reflection of the story behind it.</p>
+        </div>
+
+        <!-- Services -->
+        <div class="section reveal">
+            <div class="section-header center">
+                <div class="section-label">Services</div>
+                <h2 class="section-title">Everything You Need to Produce Exceptional Work — In One Place</h2>
+            </div>
+            <div class="services-grid">
+                <div class="glass-card service-card">
+                    <div class="service-icon">📷</div>
+                    <h4>Photography</h4>
+                    <p>Corporate, documentary, portrait, event, commercial, and architectural photography delivered with storytelling precision and technical excellence.</p>
+                    <a href="#" class="btn-ghost btn-arrow" style="font-size:13px;">Explore Photography</a>
+                </div>
+                <div class="glass-card service-card">
+                    <div class="service-icon">🎬</div>
+                    <h4>Video Production</h4>
+                    <p>Corporate videos, documentary films, brand storytelling, campaign content, and social media production that commands attention and drives results.</p>
+                    <a href="#" class="btn-ghost btn-arrow" style="font-size:13px;">Explore Video Production</a>
+                </div>
+                <div class="glass-card service-card">
+                    <div class="service-icon">🎥</div>
+                    <h4>Equipment Rental</h4>
+                    <p>Access professional-grade cameras, lenses, lighting, and production accessories — tested, maintained, and delivered production-ready.</p>
+                    <a href="#" class="btn-ghost btn-arrow" style="font-size:13px;">Browse Equipment</a>
+                </div>
+                <div class="glass-card service-card">
+                    <div class="service-icon">🧠</div>
+                    <h4>Personal Branding</h4>
+                    <p>Strategic brand positioning, executive profiling, and high-quality visual content that builds authority and establishes a powerful personal presence.</p>
+                    <a href="#" class="btn-ghost btn-arrow" style="font-size:13px;">Explore Branding</a>
+                </div>
+                <div class="glass-card service-card">
+                    <div class="service-icon">✂️</div>
+                    <h4>Post-Production</h4>
+                    <p>Photo editing, video editing, color grading, motion graphics, and retouching that transform raw footage into polished, impactful final content.</p>
+                    <a href="#" class="btn-ghost btn-arrow" style="font-size:13px;">Explore Post-Production</a>
+                </div>
+                <div class="glass-card service-card">
+                    <div class="service-icon">🎯</div>
+                    <h4>Production Support</h4>
+                    <p>Creative direction, script development, location scouting, crew support, and full production planning and coordination for any scale of project.</p>
+                    <a href="#" class="btn-ghost btn-arrow" style="font-size:13px;">Explore Support</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Why Shutter Space -->
+        <div class="section reveal">
+            <div class="section-header center">
+                <div class="section-label">Why Us</div>
+                <h2 class="section-title">Why Leading Organizations Choose Shutter Space</h2>
+            </div>
+            <div class="why-grid">
+                <div class="glass-card why-card">
+                    <div class="check">✓</div>
+                    <h4>Client-Centered at Every Step</h4>
+                    <p>From the first conversation to final delivery, we make every client feel supported, understood, and in capable hands.</p>
+                </div>
+                <div class="glass-card why-card">
+                    <div class="check">✓</div>
+                    <h4>Production Quality That Speaks for Itself</h4>
+                    <p>We approach every project with the same uncompromising standard of excellence — whether a corporate shoot or a full documentary.</p>
+                </div>
+                <div class="glass-card why-card">
+                    <div class="check">✓</div>
+                    <h4>Storytelling With Purpose</h4>
+                    <p>We do not just capture moments. We build narratives. Every project begins with your goals and ends with content that achieves them.</p>
+                </div>
+                <div class="glass-card why-card">
+                    <div class="check">✓</div>
+                    <h4>Reliability You Can Depend On</h4>
+                    <p>Our equipment arrives ready. Our team arrives prepared. Our deliverables arrive on time.</p>
+                </div>
+                <div class="glass-card why-card">
+                    <div class="check">✓</div>
+                    <h4>An Integrated Production Ecosystem</h4>
+                    <p>Strategy, production, equipment, and post-production — all available through one trusted partner.</p>
+                </div>
+                <div class="glass-card why-card">
+                    <div class="check">✓</div>
+                    <h4>Built for Africa's Future</h4>
+                    <p>We are building an institution designed to shape how Africa's stories are told to the world.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Featured Work -->
+        <div class="section reveal" style="text-align:center;">
+            <div class="section-header center">
+                <div class="section-label">Featured Work</div>
+                <h2 class="section-title">Stories We Have Had the Privilege of Telling</h2>
+            </div>
+            <div style="display:grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap:20px;">
+                <div class="glass-card" style="padding:48px 32px; text-align:center;">
+                    <div style="font-size:13px; color:var(--text-tertiary); margin-bottom:8px;">[Project Image]</div>
+                    <div style="font-size:15px; font-weight:600; margin-bottom:4px;">Project 1</div>
+                    <div style="font-size:13px; color:var(--text-secondary);">Client • Brief Description • Outcome</div>
+                </div>
+                <div class="glass-card" style="padding:48px 32px; text-align:center;">
+                    <div style="font-size:13px; color:var(--text-tertiary); margin-bottom:8px;">[Project Image]</div>
+                    <div style="font-size:15px; font-weight:600; margin-bottom:4px;">Project 2</div>
+                    <div style="font-size:13px; color:var(--text-secondary);">Client • Brief Description • Outcome</div>
+                </div>
+                <div class="glass-card" style="padding:48px 32px; text-align:center;">
+                    <div style="font-size:13px; color:var(--text-tertiary); margin-bottom:8px;">[Project Image]</div>
+                    <div style="font-size:15px; font-weight:600; margin-bottom:4px;">Project 3</div>
+                    <div style="font-size:13px; color:var(--text-secondary);">Client • Brief Description • Outcome</div>
+                </div>
+            </div>
+            <a href="#" class="btn btn-secondary btn-arrow" style="margin-top:40px;">View Full Portfolio</a>
+        </div>
+
+        <!-- Testimonials -->
+        <div class="section reveal">
+            <div class="section-header center">
+                <div class="section-label">Testimonials</div>
+                <h2 class="section-title">What Our Clients Are Saying</h2>
+            </div>
+            <div class="testimonial-grid">
+                <div class="glass-card testimonial-card">
+                    <blockquote>"Shutter Space delivered beyond our expectations. The quality, professionalism, and attention to detail on this project were outstanding."</blockquote>
+                    <cite>— Client Name, Organization</cite>
+                </div>
+                <div class="glass-card testimonial-card">
+                    <blockquote>"Reliable, professional, and genuinely invested in getting our story right. We will absolutely work with them again."</blockquote>
+                    <cite>— Client Name, Organization</cite>
+                </div>
+                <div class="glass-card testimonial-card">
+                    <blockquote>"The equipment was in perfect condition and the support throughout production was excellent."</blockquote>
+                    <cite>— Client Name, Production Company</cite>
+                </div>
+            </div>
+        </div>
+
+        <!-- Vision -->
+        <div class="vision-section reveal">
+            <div class="section-label">Vision</div>
+            <h3>We Are Building More Than a Production Company</h3>
+            <p>Shutter Space is on a mission to become the most influential production company in Africa — developing world-class production facilities, nurturing creative talent, bridging African storytellers with global platforms, and redefining the standard for visual production on the continent.</p>
+            <p><em>When you work with Shutter Space, you are not just hiring a production team. You are partnering with a growing institution that is shaping the future of African storytelling.</em></p>
+            <a href="#about-page" class="btn btn-secondary btn-arrow" style="margin-top:24px;">Learn Our Story</a>
+        </div>
+
+        <!-- Final CTA -->
+        <div class="cta-banner reveal">
+            <h3>Ready to Create Something Extraordinary?</h3>
+            <p style="color:var(--text-secondary);">Whether you need a production partner, equipment rental, or a team that can handle your entire creative vision from concept to delivery — Shutter Space is built for this.</p>
+            <div class="hero-ctas">
+                <a href="#" class="btn btn-primary btn-arrow">Start Your Project Today</a>
+                <a href="#" class="btn btn-secondary">Schedule a Strategy Call</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== PART 4: EQUIPMENT RENTAL ===== -->
+    <div class="divider"></div>
+
+    <section id="rental" class="dark-section">
+        <div class="part-divider reveal">
+            <div class="part-number">Part 4</div>
+            <div class="part-title">Equipment Rental Page</div>
+        </div>
+
+        <div class="copy-hero reveal" style="padding-top:40px;">
+            <h2 style="color:var(--white);">Professional Camera & Equipment Rental in Abuja</h2>
+            <p style="color:rgba(255,255,255,0.6);">Access industry-standard cameras, lenses, lighting, and production accessories — maintained to the highest standard and ready the moment your production begins.</p>
+            <a href="#" class="btn btn-glass btn-arrow">Book Your Equipment Now</a>
+        </div>
+
+        <div class="copy-block reveal" style="padding-top:0;">
+            <div class="section-label" style="color:rgba(255,255,255,0.35);">The Problem</div>
+            <h3 style="color:var(--white);">The Equipment Gap</h3>
+            <p style="color:rgba(255,255,255,0.6);">Exceptional content requires exceptional tools. But purchasing professional-grade equipment represents a significant financial investment that many creatives cannot always justify — especially for single projects.</p>
+            <p style="color:rgba(255,255,255,0.6);">And when you do find rental equipment in Abuja, there is no guarantee it will arrive in working condition, fully charged, or correctly configured for your production needs.</p>
+        </div>
+
+        <div class="copy-block reveal" style="padding-top:0;">
+            <div class="section-label" style="color:rgba(255,255,255,0.35);">The Transformation</div>
+            <h3 style="color:var(--white);">Rent with Confidence</h3>
+            <p style="color:rgba(255,255,255,0.6);">When you rent from Shutter Space, you gain access to a professional production arsenal — without the capital burden. Every piece of equipment in our inventory is:</p>
+            <div class="feature-list">
+                <div class="feature-item" style="color:rgba(255,255,255,0.7);">
+                    <span class="feature-check">✓</span>
+                    Professionally maintained and regularly serviced
+                </div>
+                <div class="feature-item" style="color:rgba(255,255,255,0.7);">
+                    <span class="feature-check">✓</span>
+                    Fully tested before every rental
+                </div>
+                <div class="feature-item" style="color:rgba(255,255,255,0.7);">
+                    <span class="feature-check">✓</span>
+                    Delivered fully charged and production-ready
+                </div>
+                <div class="feature-item" style="color:rgba(255,255,255,0.7);">
+                    <span class="feature-check">✓</span>
+                    Supported by a responsive team throughout your production
+                </div>
+            </div>
+        </div>
+
+        <!-- Equipment Categories -->
+        <div class="section reveal" style="max-width:1200px; margin:0 auto;">
+            <div class="section-header center">
+                <div class="section-label" style="color:rgba(255,255,255,0.35);">Inventory</div>
+                <h2 class="section-title" style="color:var(--white);">What We Offer</h2>
+            </div>
+            <div class="equip-grid">
+                <div class="glass-card equip-card">
+                    <div class="equip-icon">📷</div>
+                    <h4 style="color:var(--white);">Camera Bodies</h4>
+                    <p style="color:rgba(255,255,255,0.55);">Professional cinema and photography cameras for film, docs, corporate, and content creation.</p>
+                </div>
+                <div class="glass-card equip-card">
+                    <div class="equip-icon">🔭</div>
+                    <h4 style="color:var(--white);">Lenses</h4>
+                    <p style="color:rgba(255,255,255,0.55);">Professional prime and zoom lenses for various production styles and environments.</p>
+                </div>
+                <div class="glass-card equip-card">
+                    <div class="equip-icon">💡</div>
+                    <h4 style="color:var(--white);">Lighting</h4>
+                    <p style="color:rgba(255,255,255,0.55);">Professional lighting setups for studio and location productions.</p>
+                </div>
+                <div class="glass-card equip-card">
+                    <div class="equip-icon">🎙️</div>
+                    <h4 style="color:var(--white);">Audio</h4>
+                    <p style="color:rgba(255,255,255,0.55);">Professional microphones and audio accessories for broadcast-quality sound.</p>
+                </div>
+                <div class="glass-card equip-card">
+                    <div class="equip-icon">🎒</div>
+                    <h4 style="color:var(--white);">Accessories</h4>
+                    <p style="color:rgba(255,255,255,0.55);">Gimbals, tripods, monitors, batteries, memory cards, and essential tools.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Rental Testimonial -->
+        <div style="max-width:600px; margin:0 auto; padding:40px 24px;" class="reveal">
+            <div class="glass-card testimonial-card">
+                <blockquote style="color:var(--white);">"The cameras were in perfect condition and everything was ready when they said it would be. No stress, no delays — exactly what you need on production day."</blockquote>
+                <cite style="color:rgba(255,255,255,0.45);">— Production Company, Abuja</cite>
+            </div>
+        </div>
+
+        <!-- FAQ -->
+        <div class="section section-tight reveal" style="max-width:720px; margin:0 auto;">
+            <div class="section-header">
+                <div class="section-label" style="color:rgba(255,255,255,0.35);">FAQ</div>
+                <h2 class="section-title" style="color:var(--white);">Common Questions</h2>
+            </div>
+            <div class="faq-list">
+                <div class="faq-item glass-card" style="padding:0;">
+                    <button class="faq-question" style="background:rgba(255,255,255,0.06); color:var(--white);" onclick="toggleFaq(this)">
+                        How far in advance should I book?
+                        <span class="faq-icon">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <div class="faq-answer-inner" style="color:rgba(255,255,255,0.6);">We recommend booking at least 48 hours in advance to ensure availability. For large productions, earlier booking is advised.</div>
+                    </div>
+                </div>
+                <div class="faq-item glass-card" style="padding:0;">
+                    <button class="faq-question" style="background:rgba(255,255,255,0.06); color:var(--white);" onclick="toggleFaq(this)">
+                        Do you offer delivery?
+                        <span class="faq-icon">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <div class="faq-answer-inner" style="color:rgba(255,255,255,0.6);">Yes. We offer flexible delivery and pickup services across Abuja.</div>
+                    </div>
+                </div>
+                <div class="faq-item glass-card" style="padding:0;">
+                    <button class="faq-question" style="background:rgba(255,255,255,0.06); color:var(--white);" onclick="toggleFaq(this)">
+                        What happens if equipment develops a fault?
+                        <span class="faq-icon">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <div class="faq-answer-inner" style="color:rgba(255,255,255,0.6);">Contact our team immediately. We will work swiftly to resolve the issue and minimize any disruption to your production.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Rental CTA -->
+        <div class="cta-banner reveal">
+            <h3 style="color:var(--white);">Ready to Book?</h3>
+            <p style="color:rgba(255,255,255,0.55);">Submit a rental enquiry or reach out directly via WhatsApp.</p>
+            <div class="hero-ctas">
+                <a href="#" class="btn btn-glass btn-arrow">Submit a Rental Enquiry</a>
+                <a href="#" class="btn btn-glass">WhatsApp Us Directly</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== PART 5: SALES LANDING PAGE ===== -->
+    <section id="sales-page">
+        <div class="part-divider reveal">
+            <div class="part-number">Part 5</div>
+            <div class="part-title">High-Converting Sales Landing Page</div>
+        </div>
+
+        <div class="copy-hero reveal">
+            <div class="section-label">Hook / Attention</div>
+            <h2>You Have a Story Worth Telling. Here Is What Is Stopping You.</h2>
+        </div>
+
+        <div class="copy-block reveal">
+            <div class="section-label">Pain Agitation</div>
+            <h3>The Reality Most Organizations Quietly Face</h3>
+            <p>You have a project. Maybe it is a brand campaign, a documentary, a product launch, or a corporate communication piece. You know it needs to be exceptional.</p>
+            <p>But here is the reality:</p>
+            <p>You cannot find a production team that takes the brief as seriously as you do. Deadlines are missed. Quality is inconsistent. Communication goes cold mid-project. The final output looks nothing like the vision you communicated at the start.</p>
+            <p>You have invested significant budget and received mediocre results in return.</p>
+            <p>Meanwhile, your audience is watching. Your competitors are producing. And the window to tell your story with impact is narrow.</p>
+            <p><strong>The problem is not your vision. The problem is not finding a team that can match it.</strong></p>
+        </div>
+
+        <div class="copy-block reveal">
+            <div class="section-label">Solution</div>
+            <h3>That Is Exactly Why Shutter Space Exists.</h3>
+            <p>We are a full-service production company built from the ground up around one non-negotiable principle: <strong>your story deserves to be executed at the highest possible standard.</strong></p>
+            <p>We bring together strategic thinking, creative direction, professional equipment, experienced production teams, and reliable execution processes to deliver visual content that does exactly what it is designed to do — communicate, connect, and create impact.</p>
+        </div>
+
+        <!-- Proof -->
+        <div class="section section-tight reveal" style="max-width:720px; margin:0 auto;">
+            <div class="section-label">Proof & Authority</div>
+            <div class="feature-list" style="margin-top:16px;">
+                <div class="feature-item"><span class="feature-check">✓</span>Recognized as one of Abuja's leading production companies</div>
+                <div class="feature-item"><span class="feature-check">✓</span>Trusted by government agencies, leading institutions, and brands across Nigeria</div>
+                <div class="feature-item"><span class="feature-check">✓</span>Founder with over nine years of visual storytelling experience</div>
+                <div class="feature-item"><span class="feature-check">✓</span>Team leadership on large-scale documentary and communication projects</div>
+                <div class="feature-item"><span class="feature-check">✓</span>Growing inventory of eight professional cameras, multiple lenses, and full production accessories</div>
+            </div>
+        </div>
+
+        <!-- The Offer -->
+        <div class="section reveal">
+            <div class="section-header center">
+                <div class="section-label">The Offer</div>
+                <h2 class="section-title">What You Receive</h2>
+            </div>
+            <div class="offer-grid">
+                <div class="glass-card offer-card">
+                    <div class="offer-icon">🎯</div>
+                    <h4>Strategic Pre-Production</h4>
+                    <p>Deep understanding of your goals, audience, and desired outcomes. Every decision aligned with your communication objectives.</p>
+                </div>
+                <div class="glass-card offer-card">
+                    <div class="offer-icon">🎬</div>
+                    <h4>Professional Production</h4>
+                    <p>Photography, cinematography, on-location direction, and technical execution with precision and creative excellence.</p>
+                </div>
+                <div class="glass-card offer-card">
+                    <div class="offer-icon">✂️</div>
+                    <h4>Post-Production</h4>
+                    <p>Video editing, color grading, photo retouching, and motion graphics to international standards.</p>
+                </div>
+                <div class="glass-card offer-card">
+                    <div class="offer-icon">📦</div>
+                    <h4>End-to-End Management</h4>
+                    <p>Logistics, crew, equipment, timelines, and communication managed from brief to final delivery.</p>
+                </div>
+                <div class="glass-card offer-card">
+                    <div class="offer-icon">💬</div>
+                    <h4>Ongoing Communication</h4>
+                    <p>Clear, consistent updates from kickoff to delivery. You will never be left wondering about your project status.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Risk Reduction -->
+        <div class="copy-block reveal">
+            <div class="section-label">Risk Reduction</div>
+            <h3>Our Commitment to You</h3>
+            <p>We understand that hiring a production company is a significant investment of both budget and trust. That is why we are committed to:</p>
+            <div class="feature-list">
+                <div class="feature-item"><span class="feature-check">✓</span>Clear project scope and deliverables agreed before production begins</div>
+                <div class="feature-item"><span class="feature-check">✓</span>Transparent communication at every stage</div>
+                <div class="feature-item"><span class="feature-check">✓</span>Revisions policy that ensures content aligned with your brief</div>
+                <div class="feature-item"><span class="feature-check">✓</span>A service culture built on accountability</div>
+            </div>
+        </div>
+
+        <!-- Sales CTA -->
+        <div class="cta-banner reveal">
+            <h3>Your Next Project Deserves a Partner as Committed as You Are.</h3>
+            <p style="color:var(--text-secondary);">Let us bring your vision to life with the quality and precision it deserves.</p>
+            <div class="hero-ctas">
+                <a href="#" class="btn btn-primary btn-arrow">Request a Production Quote</a>
+                <a href="#" class="btn btn-secondary">Schedule a Free Strategy Call</a>
+                <a href="#" class="btn btn-ghost btn-arrow">View Our Portfolio</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== PART 6: ABOUT PAGE ===== -->
+    <div class="divider"></div>
+
+    <section id="about-page">
+        <div class="part-divider reveal">
+            <div class="part-number">Part 6</div>
+            <div class="part-title">About Us Page</div>
+        </div>
+
+        <div class="copy-hero reveal">
+            <h2>We Did Not Just Start a Business. We Started a Movement.</h2>
+        </div>
+
+        <div class="copy-block reveal">
+            <div class="section-label">The Founding Story</div>
+            <h3>From a Single Camera to an Ecosystem</h3>
+            <p>It started with a single camera and a curiosity about the world.</p>
+            <p>In 2016, our founder picked up his first camera — not with the intention of building a company, but with a genuine desire to see the world differently and capture it in a way that others could feel. What began as a passion for abstract photography soon evolved into event and wedding photography, where he learned the discipline of working under pressure, managing client expectations, and telling visual stories that mattered to the people in them.</p>
+            <p>By 2021, something shifted. The work moved deeper. He transitioned into documentary and storytelling photography — and with that shift came an entirely different understanding of what visual communication could do.</p>
+            <p>Documenting programs for government agencies, institutions, and development organizations across Nigeria, he witnessed firsthand how a well-told visual story could preserve history, communicate impact, move people to action, and shape the way an organization was understood by the world.</p>
+            <p>But even while doing that work, he noticed a persistent gap.</p>
+            <p><strong>Talented creatives in Abuja were being held back by access.</strong></p>
+            <p>They had the skills. They had the vision. But they did not have reliable access to the professional-grade equipment their work demanded.</p>
+            <p>In November 2024, with one camera body and no lens, he launched a camera rental business to address that gap. It was modest. It was intentional. And it grew.</p>
+            <p>Within months, that single camera body became a growing inventory of eight professional cameras, multiple lenses, and a full range of production accessories. The business became recognized as one of Abuja's leading camera rental outfits — built on nothing but consistent service, trust, and an unwavering commitment to quality.</p>
+            <p>Then in July 2025, he made the decision that changed everything. He left full-time employment to fully commit to the larger vision that had always been there, waiting to be built.</p>
+            <p><strong>Shutter Space was born.</strong></p>
+            <p>Not just a production company. Not just a rental outfit. But a full creative ecosystem designed to empower storytellers, serve brands and institutions, and contribute meaningfully to how Africa's stories are told and experienced by the world.</p>
+        </div>
+
+        <!-- Mission & Vision -->
+        <div class="section section-tight reveal" style="max-width:800px; margin:0 auto;">
+            <div style="display:grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap:24px;">
+                <div class="glass-card" style="padding:44px;">
+                    <div class="section-label">Mission</div>
+                    <p style="font-family:'Playfair Display',serif; font-size:18px; font-style:italic; line-height:1.6; color:var(--dark-gray); margin-top:12px;">To remove the barriers that prevent creatives, brands, and organizations from producing world-class content — by providing access to exceptional production resources, professional execution, and strategic storytelling expertise.</p>
+                </div>
+                <div class="glass-card" style="padding:44px;">
+                    <div class="section-label">Vision</div>
+                    <p style="font-family:'Playfair Display',serif; font-size:18px; font-style:italic; line-height:1.6; color:var(--dark-gray); margin-top:12px;">To become the largest and most influential production company in Africa — shaping the standard for visual storytelling on the continent and connecting African narratives to global audiences.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Values -->
+        <div class="section reveal">
+            <div class="section-header center">
+                <div class="section-label">Our Values</div>
+                <h2 class="section-title">What We Stand For</h2>
+            </div>
+            <div class="values-grid">
+                <div class="glass-card value-card">
+                    <h4>Excellence</h4>
+                    <p>We do not do average. Every project, regardless of scale, is approached with the same commitment to quality.</p>
+                </div>
+                <div class="glass-card value-card">
+                    <h4>Reliability</h4>
+                    <p>When we say it will be done, it is done. On time. At standard. Without excuses.</p>
+                </div>
+                <div class="glass-card value-card">
+                    <h4>Intentionality</h4>
+                    <p>We do not just produce content. We produce content with purpose.</p>
+                </div>
+                <div class="glass-card value-card">
+                    <h4>Access</h4>
+                    <p>We believe every talented creative and ambitious organization deserves the resources to realize their vision.</p>
+                </div>
+                <div class="glass-card value-card">
+                    <h4>Growth</h4>
+                    <p>We are building an institution, not just a business. Everything we do is with the long term in mind.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Where We Are Going -->
+        <div class="copy-block reveal">
+            <div class="section-label">The Future</div>
+            <h3>Where We Are Going</h3>
+            <p>Shutter Space is in active development of what will become one of West Africa's most significant production facilities — a world-class creative infrastructure that will serve filmmakers, brands, institutions, and international production partners seeking to tell African stories at the highest level.</p>
+            <p>In three to five years, we envision a structured organization of 100 professionals, a fully operational production facility, an established film and content production arm, and a talent development program that equips Africa's next generation of creatives with world-class skills and real industry experience.</p>
+            <p><strong>We are not in a hurry. But we are moving with purpose.</strong></p>
+        </div>
+
+        <!-- About CTA -->
+        <div class="cta-banner reveal">
+            <h3>Join the Story</h3>
+            <p style="color:var(--text-secondary);">If you are a brand with a story to tell, a filmmaker with a vision to execute, or a creative who needs access to grow — Shutter Space was built for you.</p>
+            <div class="hero-ctas">
+                <a href="#" class="btn btn-primary btn-arrow">Work With Us</a>
+                <a href="#" class="btn btn-secondary">View Our Services</a>
+                <a href="#" class="btn btn-ghost btn-arrow">Explore Portfolio</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== PART 7: AIDA ===== -->
+    <div class="divider"></div>
+
+    <section id="aida" class="dark-section">
+        <div class="part-divider reveal">
+            <div class="part-number">Part 7</div>
+            <div class="part-title">Full Website Copy — AIDA Framework</div>
+        </div>
+
+        <div class="aida-step reveal">
+            <div class="aida-label">Attention</div>
+            <h3>Africa Has Extraordinary Stories. Shutter Space Exists to Tell Them Properly.</h3>
+            <p>We are a full-service production company and creative ecosystem based in Abuja, Nigeria — providing brands, organizations, filmmakers, and storytellers with the professional production capabilities, equipment access, and creative expertise to produce world-class visual content.</p>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="aida-step reveal">
+            <div class="aida-label">Interest</div>
+            <h3>The Creative Industry Has a Problem. Two, Actually.</h3>
+            <p><strong>First: Access.</strong> Professional production equipment is expensive. Too many talented creatives and organizations are producing below their potential because they cannot access the tools that would allow their work to compete at the highest level.</p>
+            <p><strong>Second: Reliability.</strong> Poor service delivery, missed deadlines, inconsistent quality, and communication breakdowns have made it genuinely difficult to find a production partner you can trust with work that matters.</p>
+            <p>These two problems are costing brands their credibility, filmmakers their opportunities, and Nigerian stories their rightful place on the global stage.</p>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="aida-step reveal">
+            <div class="aida-label">Desire</div>
+            <h3>Shutter Space Changes That Equation Completely.</h3>
+            <div class="feature-list">
+                <div class="feature-item" style="color:rgba(255,255,255,0.75);"><span class="feature-check">🎯</span>A production partner that starts with your goals and works backward to a strategy</div>
+                <div class="feature-item" style="color:rgba(255,255,255,0.75);"><span class="feature-check">🎬</span>A professional team that executes your vision with precision and creative excellence</div>
+                <div class="feature-item" style="color:rgba(255,255,255,0.75);"><span class="feature-check">🎥</span>Access to high-quality, production-ready equipment — without the capital investment</div>
+                <div class="feature-item" style="color:rgba(255,255,255,0.75);"><span class="feature-check">✂️</span>Post-production services that elevate raw footage into polished, powerful content</div>
+                <div class="feature-item" style="color:rgba(255,255,255,0.75);"><span class="feature-check">📦</span>End-to-end project management that removes the logistical burden from your team</div>
+                <div class="feature-item" style="color:rgba(255,255,255,0.75);"><span class="feature-check">🤝</span>A service culture built on reliability, transparency, and genuine care for your outcome</div>
+            </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="aida-step reveal">
+            <div class="aida-label">Action</div>
+            <h3>Site-Wide Calls to Action</h3>
+            <div style="display:flex; gap:12px; flex-wrap:wrap; margin-top:24px;">
+                <a href="#" class="btn btn-glass btn-arrow">Start Your Project</a>
+                <a href="#" class="btn btn-glass">Book Equipment Rental</a>
+                <a href="#" class="btn btn-glass">Schedule a Free Strategy Call</a>
+                <a href="#" class="btn btn-glass">View Our Portfolio</a>
+                <a href="#" class="btn btn-glass">Contact Us</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== PART 8: CONVERSION OPTIMIZATION ===== -->
+    <section id="conversion">
+        <div class="part-divider reveal">
+            <div class="part-number">Part 8</div>
+            <div class="part-title">Conversion Optimization Recommendations</div>
+        </div>
+
+        <div class="section reveal">
+            <div class="tips-grid">
+                <div class="glass-card tip-card">
+                    <h4>Messaging Clarity</h4>
+                    <ul>
+                        <li>Lead every page with a benefit-driven headline — not a company name or generic welcome</li>
+                        <li>State the core problem and solution within the first scroll on the homepage</li>
+                        <li>Avoid industry jargon — write for the client, not the creative community</li>
+                    </ul>
+                </div>
+                <div class="glass-card tip-card">
+                    <h4>Value Proposition Strength</h4>
+                    <ul>
+                        <li>Make the integrated ecosystem angle prominent — this is a genuine differentiator</li>
+                        <li>Emphasize the founder's background to establish credibility early</li>
+                        <li>Quantify where possible — "8 professional cameras," "operating since 2024"</li>
+                    </ul>
+                </div>
+                <div class="glass-card tip-card">
+                    <h4>Emotional Appeal</h4>
+                    <ul>
+                        <li>Use real project stories and case studies — outcome-focused, not just technical</li>
+                        <li>Humanize the brand through the founder story and team profiles</li>
+                        <li>Use language that respects the ambition of the visitor</li>
+                    </ul>
+                </div>
+                <div class="glass-card tip-card">
+                    <h4>Trust Signals</h4>
+                    <ul>
+                        <li>Client logos displayed prominently on the homepage</li>
+                        <li>Testimonials on every service page — not just the homepage</li>
+                        <li>Case study deep-dives with real context, challenges, and outcomes</li>
+                        <li>Equipment quality guarantee displayed visually on the rental page</li>
+                    </ul>
+                </div>
+                <div class="glass-card tip-card">
+                    <h4>User Flow</h4>
+                    <ul>
+                        <li>Navigation should have three primary paths: Production | Rental | Contact</li>
+                        <li>Every page should have a visible next step — never leave a visitor without direction</li>
+                        <li>Mobile experience must be prioritized — majority of visitors will be on mobile</li>
+                    </ul>
+                </div>
+                <div class="glass-card tip-card">
+                    <h4>CTA Effectiveness</h4>
+                    <ul>
+                        <li>Use specific CTAs — "Book Your Equipment" performs better than "Click Here"</li>
+                        <li>Place a CTA above the fold on every key page</li>
+                        <li>Repeat CTA at the bottom of every page after building value</li>
+                        <li>WhatsApp integration as a direct contact option — essential for Nigerian market</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== PART 9: DESIGN DIRECTION ===== -->
+    <div class="divider"></div>
+
+    <section id="design">
+        <div class="part-divider reveal">
+            <div class="part-number">Part 9</div>
+            <div class="part-title">Design Direction</div>
+        </div>
+
+        <!-- Brand Feel -->
+        <div class="copy-block reveal">
+            <div class="section-label">Visual Identity</div>
+            <h3>Premium. Cinematic. Intentional.</h3>
+            <p>Shutter Space should feel like the visual equivalent of a world-class production house — confident, refined, and serious about craft, without being cold or inaccessible.</p>
+        </div>
+
+        <!-- Color Palette -->
+        <div class="section section-tight reveal" style="max-width:900px; margin:0 auto;">
+            <div class="section-header">
+                <div class="section-label">Color Psychology Strategy</div>
+                <h2 class="section-title">The Palette</h2>
+            </div>
+            <div class="color-grid">
+                <div class="color-swatch">
+                    <div class="color-swatch-preview" style="background:#0A0A0A;"></div>
+                    <div class="color-swatch-info">
+                        <div class="color-swatch-name">Deep Black</div>
+                        <div class="color-swatch-hex">#0A0A0A</div>
+                        <div class="color-swatch-role">Primary background</div>
+                    </div>
+                </div>
+                <div class="color-swatch">
+                    <div class="color-swatch-preview" style="background:#F5F5F0;"></div>
+                    <div class="color-swatch-info">
+                        <div class="color-swatch-name">Warm White</div>
+                        <div class="color-swatch-hex">#F5F5F0</div>
+                        <div class="color-swatch-role">Text and contrast</div>
+                    </div>
+                </div>
+                <div class="color-swatch">
+                    <div class="color-swatch-preview" style="background:#C9962A;"></div>
+                    <div class="color-swatch-info">
+                        <div class="color-swatch-name">Amber / Gold</div>
+                        <div class="color-swatch-hex">#C9962A</div>
+                        <div class="color-swatch-role">Accent and CTA</div>
+                    </div>
+                </div>
+                <div class="color-swatch">
+                    <div class="color-swatch-preview" style="background:#1C1C1C;"></div>
+                    <div class="color-swatch-info">
+                        <div class="color-swatch-name">Deep Charcoal</div>
+                        <div class="color-swatch-hex">#1C1C1C</div>
+                        <div class="color-swatch-role">Secondary sections</div>
+                    </div>
+                </div>
+                <div class="color-swatch">
+                    <div class="color-swatch-preview" style="background:#8A8A8A;"></div>
+                    <div class="color-swatch-info">
+                        <div class="color-swatch-name">Muted Cool Grey</div>
+                        <div class="color-swatch-hex">#8A8A8A</div>
+                        <div class="color-swatch-role">Supporting text</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Typography -->
+        <div class="section section-tight reveal" style="max-width:900px; margin:0 auto;">
+            <div class="section-header">
+                <div class="section-label">Typography Approach</div>
+                <h2 class="section-title">Type System</h2>
+            </div>
+            <div class="type-preview">
+                <div class="glass-card-flat type-row">
+                    <div class="type-label">Headlines</div>
+                    <div class="type-sample-serif">Bold, commanding, confident.</div>
+                    <div style="font-size:12px; color:var(--text-tertiary); margin-top:8px;">Playfair Display, Monument Extended, or Neue Haas Grotesk Display</div>
+                </div>
+                <div class="glass-card-flat type-row">
+                    <div class="type-label">Body Text</div>
+                    <div class="type-sample-sans">Clean, highly readable sans-serif with generous line height for extended reading comfort and clarity across all devices and screen sizes.</div>
+                    <div style="font-size:12px; color:var(--text-tertiary); margin-top:8px;">Inter, DM Sans, or Söhne</div>
+                </div>
+                <div class="glass-card-flat type-row">
+                    <div class="type-label">Accent Text</div>
+                    <div class="type-sample-italic">"Elegant italic serif for pull quotes and testimonials that add warmth."</div>
+                    <div style="font-size:12px; color:var(--text-tertiary); margin-top:8px;">Cormorant Garamond</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Layout & Imagery -->
+        <div class="section reveal" style="max-width:900px; margin:0 auto;">
+            <div style="display:grid; grid-template-columns: repeat(auto-fill, minmax(360px, 1fr)); gap:24px;">
+                <div class="glass-card" style="padding:36px;">
+                    <div class="section-label">Layout Structure</div>
+                    <div class="feature-list" style="margin-top:16px;">
+                        <div class="feature-item" style="font-size:14px;"><span class="feature-check">✓</span>Full-width cinematic hero sections</div>
+                        <div class="feature-item" style="font-size:14px;"><span class="feature-check">✓</span>Generous white space throughout</div>
+                        <div class="feature-item" style="font-size:14px;"><span class="feature-check">✓</span>Grid-based portfolio layout</div>
+                        <div class="feature-item" style="font-size:14px;"><span class="feature-check">✓</span>Alternating dark/light sections</div>
+                        <div class="feature-item" style="font-size:14px;"><span class="feature-check">✓</span>Sticky navigation for access</div>
+                    </div>
+                </div>
+                <div class="glass-card" style="padding:36px;">
+                    <div class="section-label">Imagery Style</div>
+                    <div class="feature-list" style="margin-top:16px;">
+                        <div class="feature-item" style="font-size:14px;"><span class="feature-check">✓</span>High-contrast, cinematic photography</div>
+                        <div class="feature-item" style="font-size:14px;"><span class="feature-check">✓</span>Behind-the-scenes production imagery</div>
+                        <div class="feature-item" style="font-size:14px;"><span class="feature-check">✓</span>Clean, editorial-style layouts</div>
+                        <div class="feature-item" style="font-size:14px;"><span class="feature-check">✓</span>Professional yet approachable team photos</div>
+                        <div class="feature-item" style="font-size:14px;"><span class="feature-check">✓</span>Zero stock photography — always authentic</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Brand Feel Summary -->
+        <div class="vision-section reveal">
+            <div class="section-label">Overall Brand Feel</div>
+            <h3>The Desired Visitor Experience</h3>
+            <p>A visitor landing on the Shutter Space website should immediately feel:</p>
+            <p><em>"This is a serious company. These people know what they are doing. I trust them with my project."</em></p>
+            <p>And then, as they explore further:</p>
+            <p><em>"This company is going somewhere significant. I want to be part of what they are building."</em></p>
+        </div>
+    </section>
+
+    <!-- ===== FINAL CTA ===== -->
+    <div class="dark-section" style="padding:120px 24px;">
+        <div class="cta-banner reveal">
+            <h3 style="color:var(--white);">This Blueprint Is Complete.</h3>
+            <p style="color:rgba(255,255,255,0.55);">This complete strategy and content system provides Shutter Space with everything needed to launch a world-class digital presence that reflects the quality, vision, and ambition of the company — and converts visitors into long-term partners and clients.</p>
+            <div class="hero-ctas" style="margin-top:40px;">
+                <a href="#top" class="btn btn-glass btn-arrow">Back to Top</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="footer">
+        <div class="footer-logo">Shutter Space</div>
+        <p>Complete Website Strategy & Content Blueprint — Confidential Document</p>
+    </footer>
+
+    <script>
+        // Progress Bar
+        window.addEventListener('scroll', () => {
+            const scrollTop = document.documentElement.scrollTop || document.body.scrollTop;
+            const scrollHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrollPercent = (scrollTop / scrollHeight) * 100;
+            document.getElementById('progressBar').style.width = scrollPercent + '%';
+        });
+
+        // Scroll Reveal
+        const revealElements = document.querySelectorAll('.reveal');
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, {
+            threshold: 0.08,
+            rootMargin: '0px 0px -40px 0px'
+        });
+
+        revealElements.forEach(el => revealObserver.observe(el));
+
+        // FAQ Toggle
+        function toggleFaq(button) {
+            const item = button.parentElement;
+            const isOpen = item.classList.contains('open');
+
+            // Close all
+            document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+
+            // Open clicked if it was closed
+            if (!isOpen) {
+                item.classList.add('open');
+            }
+        }
+
+        // Mobile Menu
+        const hamburger = document.getElementById('navHamburger');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const mobileMenuClose = document.getElementById('mobileMenuClose');
+
+        hamburger.addEventListener('click', () => {
+            mobileMenu.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        });
+
+        mobileMenuClose.addEventListener('click', closeMobileMenu);
+
+        function closeMobileMenu() {
+            mobileMenu.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    e.preventDefault();
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Nav background on scroll
+        const nav = document.querySelector('.nav-inner');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 100) {
+                nav.style.background = 'rgba(255, 255, 255, 0.75)';
+                nav.style.boxShadow = '0 2px 28px rgba(0, 0, 0, 0.08), 0 0 0 0.5px rgba(0,0,0,0.06)';
+            } else {
+                nav.style.background = 'rgba(255, 255, 255, 0.55)';
+                nav.style.boxShadow = '0 2px 20px rgba(0, 0, 0, 0.06), 0 0 0 0.5px rgba(0,0,0,0.04)';
+            }
+        });
+    </script>
+</body>
+</html>
+```
